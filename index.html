@@ -58,27 +58,31 @@
 #ranking tr[data-po="in"] td:first-child{box-shadow:inset 3px 0 #70cb9a}
 #ranking tr[data-po="pending"] td:first-child{box-shadow:inset 3px 0 #ddb363}
 .po-caption{font-size:13px;color:#a1aec5;line-height:1.6;margin:0 0 20px}
-.po-grid{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr) 42px minmax(0,1fr);align-items:stretch}
-.po-stage{display:flex;flex-direction:column;min-width:0;border:1px solid #455b7b;border-radius:10px;background:linear-gradient(150deg,#23334d,#131e35);overflow:hidden}
-.po-stage.final{border-color:#ad8d4d;background:radial-gradient(ellipse at top,#63502b44,#18243a 66%)}
-.po-stage-head{padding:15px 16px;border-bottom:1px solid #40516d;display:flex;align-items:center;justify-content:space-between;gap:6px}
-.po-stage-head h3{font-size:17px;margin:0;color:#e8edf8}.po-stage.final .po-stage-head h3{color:#f6cb63}
-.po-stage-head small{font-size:11px;white-space:nowrap}
-.po-stage-body{flex:1;display:grid;align-content:center;gap:8px;padding:15px}
-.po-slot{min-height:76px;display:flex;align-items:center;gap:10px;padding:10px;border-radius:7px;border:1px solid #394c69;background:#17253b;min-width:0}
-.po-slot.pending{border-style:dashed;background:#142036;color:#92a3bf}
-.po-seed{display:grid;place-items:center;align-self:stretch;flex:none;width:32px;background:#263951;border-radius:5px;font-weight:850;color:#e4ebf7;font-size:15px}
-.po-stage.final .po-seed{background:#4a3d24;color:#f6cb63}
-.po-slot .shield{flex:none;width:39px}
+/* v018: 실제 토너먼트 브래킷 — 기권/승자 확정 전에는 슬롯만 표시. */
+.po-bracket-scroll{overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#536988 #111b30;border:1px solid #34435e;border-radius:12px;background:radial-gradient(ellipse at 93% 35%,#8e71301c,transparent 45%),#101b2f}
+.po-bracket{--line:#8299b9;--gold-line:#d7b66d;display:grid;grid-template-columns:minmax(178px,1fr) 64px minmax(178px,1fr) 64px minmax(178px,1fr) 64px minmax(160px,.85fr);padding:20px 18px 12px;min-width:960px;align-items:stretch}
+.po-round-head{font-size:15px;font-weight:800;color:#dce5f5;padding:12px 10px;text-align:center;border-bottom:1px solid #3e516b;background:#192740;border-radius:6px 6px 0 0;white-space:nowrap}
+.po-round-head.final,.po-round-head.champion{color:#f6cb63;border-color:#9b7e48;background:#332e26}
+.po-round-col,.po-connector{position:relative;height:434px;min-width:0}
+.po-bracket-slot{position:absolute;inset-inline:0;top:var(--y);transform:translateY(-50%);z-index:1}
+.po-slot{height:84px;display:flex;align-items:center;gap:9px;padding:10px;border-radius:7px;border:1px solid #57708f;background:linear-gradient(135deg,#253a56,#192842);min-width:0;box-shadow:0 4px 14px #0003}
+.po-slot.pending{border-style:dashed;background:#17253b;color:#acbad0;box-shadow:none}
+.po-seed{display:grid;place-items:center;align-self:stretch;flex:none;width:32px;background:#334969;border-radius:5px;font-weight:850;color:#e4ebf7;font-size:15px}
+.po-round-col.final .po-seed{background:#4a3d24;color:#f6cb63}
+.po-slot .shield{flex:none;width:41px}
 .po-player{min-width:0;display:grid;gap:5px;overflow-wrap:anywhere}
-.po-player .player-name{font-size:15px}.po-player small{font-size:11px;line-height:1.4}
-.po-slot-note{display:grid;gap:5px;font-size:13px;font-weight:700;overflow-wrap:anywhere}
-.po-slot-note small{font-size:11px;font-weight:400}
-.po-vs{text-align:center;color:#d9b76d;line-height:1;font-size:13px;font-weight:850;letter-spacing:1px}
-.po-arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#bfa76a;font-weight:800;font-size:22px}
-.po-arrow small{font-size:10px;color:#a1aec5;white-space:nowrap}
+.po-player .player-name{font-size:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.po-player small{font-size:11px;line-height:1.4}
+.po-slot-note{display:grid;gap:5px;font-size:13px;font-weight:700;overflow-wrap:anywhere;min-width:0}
+.po-slot-note small{font-size:11px;font-weight:400;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.po-connector{color:var(--line);pointer-events:none}.po-connector.final{color:var(--gold-line)}
+.po-line{position:absolute;background:currentColor;display:block}.po-line.in{left:0;width:50%;height:2px;top:var(--y);transform:translateY(-50%)}
+.po-line.vertical{left:50%;top:var(--top);height:calc(var(--bottom) - var(--top));width:2px;transform:translateX(-50%);border-radius:2px}
+.po-line.out{left:50%;right:0;height:2px;top:var(--y);transform:translateY(-50%)}
+.po-round-col.champion .po-slot{border:1px solid #be9b57;background:linear-gradient(135deg,#4b3c24,#292b37);box-shadow:0 0 24px #d5b0631a;color:#f6cb63}
+.po-trophy{flex:none;display:grid;place-items:center;width:34px;height:40px;font-size:25px;color:#f6cb63}
 .po-footer{margin:16px 0 0;color:#a1aec5;font-size:12px;line-height:1.5}
-@media(max-width:900px){.po-grid{grid-template-columns:minmax(0,1fr);max-width:500px;margin:auto}.po-arrow{flex-direction:row;height:36px}.po-arrow b{transform:rotate(90deg)}.po-stage-body{padding:12px}.po-stage-head{padding:12px}.po-slot{min-height:68px}}
+.po-mobile-hint{display:none;margin:0 0 9px;color:#a1aec5;font-size:12px}
+@media(max-width:1100px){.po-mobile-hint{display:block}.po-bracket{grid-template-columns:minmax(178px,1fr) 46px minmax(178px,1fr) 46px minmax(178px,1fr) 46px minmax(160px,.85fr);min-width:870px;padding:15px 12px 9px}}
 @media(max-width:760px){#playoffPanel{padding:12px}.campus-tabs a{font-size:clamp(12px,3.5vw,14px)}}
 </style><main><header><img src="logo.webp" alt="CHZZ CAMPUS"><div><small class="gold">CHZZ CAMPUS · STARCRAFT</small><h1>치즈캠퍼스 랭킹</h1></div><span id="status">연결 중</span></header><nav class="campus-tabs" aria-label="치즈캠퍼스 메뉴"><a id="tabRanking" href="#rank" class="active" aria-current="page">순위표</a><a id="tabSchedule" href="#calendar">일정</a><a id="tabPlayoff" href="#playoff">플레이오프</a><a id="tabRecords" href="#records">기록실</a></nav><div id="rankPanel"><div id="podium" class="podium"></div><section id="ranking"><div class="bar"><h2>현재 순위</h2><div><button id="refresh">새로고침</button> <button id="png">PNG 저장</button></div></div><div class="scroll"><table><thead><tr><th>순위</th><th>선수</th><th>종족</th><th>매치</th><th>매치 승패</th><th>세트 승패</th><th>세트 승률</th><th>승점</th></tr></thead><tbody id="ranks"></tbody></table></div></section></div><section id="weekly" hidden><div class="next-preview" aria-labelledby="nextTitle"><h2 id="nextTitle">다음 매치 예고</h2><div id="nextPreview" aria-live="polite"><div class="next-empty">일정을 불러오는 중입니다.</div></div></div><div class="bar calendar-bar"><h2>주간 일정</h2><div class="calendar-nav"><button id="prev" type="button" aria-label="이전 주">‹</button><span id="week"></span><button id="next" type="button" aria-label="다음 주">›</button><button id="thisWeek" type="button">이번 주</button></div></div><div class="calendar-scroll" tabindex="0" aria-label="주간 일정 달력"><div id="schedule" class="calendar-grid"></div></div></section><section id="playoffPanel" hidden><div class="bar"><h2>플레이오프 대진표</h2><span class="muted" id="poStatus"></span></div><p class="po-caption">정규리그 상위 4명 진출 · 4위와 3위의 승자가 2위, 이어 1위와 대결합니다.</p><div id="playoffBracket"></div><p class="po-footer">현재 순위를 기준으로 표시되는 예상 대진입니다. 정규리그 종료 후 대진이 확정됩니다.</p></section><section id="recordPanel" hidden><div class="bar"><h2>경기 세부 전적</h2><select id="filter"><option value="">전체 선수</option></select></div><div id="history"></div></section></main><script>
 const ID='1A9yCw5bukHv_LhFiN0jDLCTg6tyanXbvqA1kv5nqp9o';let players=[],matches=[],offset=0,rows=[],dataLoaded=false;const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -224,9 +228,21 @@ function playoffSlot(slot){
 function playoffWinner(label){return '<div class="po-slot pending"><span class="po-seed">W</span><div class="po-slot-note">'+label+' 승자</div></div>'}
 function renderPlayoff(){
  const slots=playoffSeeds(rows);
- const stage=(label,a,b,final=false)=>'<article class="po-stage'+(final?' final':'')+'"><div class="po-stage-head"><h3>'+label+'</h3></div><div class="po-stage-body">'+a+'<div class="po-vs">VS</div>'+b+'</div></article>';
- const arrow='<div class="po-arrow" aria-hidden="true"><small>승자</small><b>→</b></div>';
- $('playoffBracket').innerHTML='<div class="po-grid">'+stage('준플레이오프',playoffSlot(slots[3]),playoffSlot(slots[2]))+arrow+stage('플레이오프',playoffWinner('준플레이오프'),playoffSlot(slots[1]))+arrow+stage('결승',playoffWinner('플레이오프'),playoffSlot(slots[0]),true)+'</div>';
+ const oldScroll=$('playoffBracket').querySelector('.po-bracket-scroll')?.scrollLeft||0;
+ // 높은 시드는 단계별로 상단에서 합류. 연결선의 끝점과 승자 슬롯의 중심 좌표를 일치시킨다.
+ const y4=262,y3=374,w1=(y4+y3)/2,y2=138,w2=(w1+y2)/2,y1=53,w3=(w2+y1)/2;
+ const item=(y,html)=>'<div class="po-bracket-slot" style="--y:'+y+'px">'+html+'</div>';
+ const head=(label,kind='')=>'<div class="po-round-head '+kind+'">'+label+'</div>';
+ const col=(kind,...items)=>'<div class="po-round-col '+kind+'">'+items.join('')+'</div>';
+ const connector=(a,b,c,kind='')=>'<div class="po-connector '+kind+'" aria-hidden="true"><i class="po-line in" style="--y:'+a+'px"></i><i class="po-line in" style="--y:'+b+'px"></i><i class="po-line vertical" style="--top:'+Math.min(a,b)+'px;--bottom:'+Math.max(a,b)+'px"></i><i class="po-line out" style="--y:'+c+'px"></i></div>';
+ const champion='<div class="po-slot pending"><span class="po-trophy" aria-hidden="true">♛</span><div class="po-slot-note">우승자 미정<small>결승 승자</small></div></div>';
+ $('playoffBracket').innerHTML='<div class="po-mobile-hint">대진표를 좌우로 밀어 전체 라운드를 확인하세요.</div><div class="po-bracket-scroll" tabindex="0" role="region" aria-label="플레이오프 토너먼트 대진표"><div class="po-bracket">'
+ +head('준플레이오프')+'<div></div>'+head('플레이오프')+'<div></div>'+head('결승','final')+'<div></div>'+head('우승','champion')
+ +col('first',item(y4,playoffSlot(slots[3])),item(y3,playoffSlot(slots[2])))+connector(y4,y3,w1)
+ +col('second',item(w1,playoffWinner('준플레이오프')),item(y2,playoffSlot(slots[1])))+connector(w1,y2,w2)
+ +col('final',item(w2,playoffWinner('플레이오프')),item(y1,playoffSlot(slots[0])))+connector(w2,y1,w3,'final')
+ +col('champion',item(w3,champion))+'</div></div>';
+ $('playoffBracket').querySelector('.po-bracket-scroll').scrollLeft=oldScroll;
  $('poStatus').textContent=!dataLoaded?'순위 불러오는 중':!rows.some(p=>p.w+p.l>0)?'경기 결과 등록 전':slots.some(s=>s.state==='tie'||s.state==='unplayed')?'일부 시드 미확정':'현재 순위 기준';
 }
 const tabRoutes={rank:'rank',ranking:'rank',calendar:'calendar',schedule:'calendar',playoff:'playoff',records:'records',history:'records'};
